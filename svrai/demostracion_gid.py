@@ -1,9 +1,9 @@
 """Reproduce un incidente ficticio de gestión de identidades y registra su respuesta."""
 
-import csv
 from dataclasses import asdict
 from pathlib import Path
 
+from svrai.experimento_consenso import escribir
 from svrai.rutas import RESULTADOS
 from svrai.simulacion_consenso import decidir_consenso
 from svrai.simulacion_piloto import COSTES
@@ -69,10 +69,7 @@ def simular_gid(azar_respuesta: AzarTurno = AZAR_RESPUESTA) -> list[dict]:
 def ejecutar(destino: Path = DESTINO) -> None:
     traza = simular_gid()
     destino.parent.mkdir(parents=True, exist_ok=True)
-    with destino.open("w", encoding="utf-8-sig", newline="") as archivo:
-        escritor = csv.DictWriter(archivo, fieldnames=traza[0].keys())
-        escritor.writeheader()
-        escritor.writerows(traza)
+    escribir(destino, traza)
     print(f"Demostración GID · {CUENTA} · política {CONFIGURACION}")
     for fila in traza:
         ronda = f" · R{fila['ronda']}" if fila["ronda"] != "" else ""

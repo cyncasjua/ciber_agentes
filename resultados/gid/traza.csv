@@ -1,0 +1,26 @@
+﻿cuenta,orden,turno,ronda,emisor,tipo,accion,justificacion,preferida,coste,coste_preferida,sobrecoste,tolerancia
+gid-demo-001,1,1,,Entorno,incidente,,Se abre una alerta por posible compromiso de una cuenta de GID.,,,,,
+gid-demo-001,2,1,,Seguridad,evidencia,,La alerta general no detecta una señal concluyente.,,,,,
+gid-demo-001,3,1,,Identidad,evidencia,,El registro de identidad señala una sesión fuera del patrón habitual.,,,,,
+gid-demo-001,4,1,,Disponibilidad,evidencia,,El servicio detecta actividad atípica de una cuenta necesaria para operar.,,,,,
+gid-demo-001,5,1,0,Seguridad,aviso,,Informe negativo.,,,,,
+gid-demo-001,6,1,0,Identidad,aviso,,Informe positivo.,,,,,
+gid-demo-001,7,1,0,Disponibilidad,aviso,,Informe positivo.,,,,,
+gid-demo-001,8,1,0,Coordinador,estimación,,Riesgo estimado: 52.02%.,,,,,
+gid-demo-001,9,1,0,Seguridad,preferencia inicial,bloquear,"Estimo riesgo 52.0% y residual 5% con bloquear. Apoyo bloquear, con coste 0.171.",bloquear,0.1708064516129032,0.1708064516129032,0.0,0.06
+gid-demo-001,10,1,0,Identidad,preferencia inicial,limitar,"Mi informe es positivo. Valoro el riesgo de restringir una cuenta legítima. Apoyo limitar, con coste 0.190.",limitar,0.1901310483870968,0.1901310483870968,0.0,0.04
+gid-demo-001,11,1,0,Disponibilidad,preferencia inicial,monitorizar,"El impacto de monitorizar sobre el servicio es 0%. Apoyo monitorizar, con coste 0.182.",monitorizar,0.18205645161290324,0.18205645161290324,0.0,0.05
+gid-demo-001,12,1,1,Seguridad,propuesta,bloquear,"Estimo riesgo 52.0% y residual 5% con bloquear. Apoyo bloquear, con coste 0.171.",bloquear,0.1708064516129032,0.1708064516129032,0.0,0.06
+gid-demo-001,13,1,1,Seguridad,acepta,bloquear,"Estimo riesgo 52.0% y residual 5% con bloquear. Apoyo bloquear, con coste 0.171. Sobrecoste 0.000, tolerancia 0.060.",bloquear,0.1708064516129032,0.1708064516129032,0.0,0.06
+gid-demo-001,14,1,1,Identidad,objeta,bloquear,"Mi informe es positivo. Valoro el riesgo de restringir una cuenta legítima. Prefiero limitar: coste 0.190 frente a 0.352. Sobrecoste 0.162, tolerancia 0.040.",limitar,0.3518044354838709,0.1901310483870968,0.16167338709677412,0.04
+gid-demo-001,15,1,1,Disponibilidad,objeta,bloquear,"El impacto de bloquear sobre el servicio es 75%. Prefiero monitorizar: coste 0.182 frente a 0.497. Sobrecoste 0.315, tolerancia 0.050.",monitorizar,0.4966028225806452,0.18205645161290324,0.31454637096774196,0.05
+gid-demo-001,16,1,1,Identidad,contrapropuesta,limitar,"Mi informe es positivo. Valoro el riesgo de restringir una cuenta legítima. Apoyo limitar, con coste 0.190. Alternativa a bloquear (coste 0.352).",limitar,0.1901310483870968,0.1901310483870968,0.0,0.04
+gid-demo-001,17,1,1,Disponibilidad,contrapropuesta,monitorizar,"El impacto de monitorizar sobre el servicio es 0%. Apoyo monitorizar, con coste 0.182. Alternativa a bloquear (coste 0.497).",monitorizar,0.18205645161290324,0.18205645161290324,0.0,0.05
+gid-demo-001,18,1,2,Identidad,propuesta,limitar,"Mi informe es positivo. Valoro el riesgo de restringir una cuenta legítima. Apoyo limitar, con coste 0.190.",limitar,0.1901310483870968,0.1901310483870968,0.0,0.04
+gid-demo-001,19,1,2,Seguridad,acepta,limitar,"Estimo riesgo 52.0% y residual 35% con limitar. Prefiero bloquear: coste 0.171 frente a 0.186. Sobrecoste 0.015, tolerancia 0.060.",bloquear,0.1856451612903226,0.1708064516129032,0.014838709677419404,0.06
+gid-demo-001,20,1,2,Identidad,acepta,limitar,"Mi informe es positivo. Valoro el riesgo de restringir una cuenta legítima. Apoyo limitar, con coste 0.190. Sobrecoste 0.000, tolerancia 0.040.",limitar,0.1901310483870968,0.1901310483870968,0.0,0.04
+gid-demo-001,21,1,2,Disponibilidad,acepta,limitar,"El impacto de limitar sobre el servicio es 20%. Prefiero monitorizar: coste 0.182 frente a 0.194. Sobrecoste 0.012, tolerancia 0.050.",monitorizar,0.19371975806451613,0.18205645161290324,0.011663306451612898,0.05
+gid-demo-001,22,1,2,Coordinador,consenso,limitar,Unanimidad. Votos a favor 3 de 3.,,,,,
+gid-demo-001,23,1,,GID simulado,aplicación,limitar,Se aplica la medida (consenso). Impacto operativo modelado: 20%.,,,,,
+gid-demo-001,24,1,,Entorno,resultado,limitar,Se confirma el compromiso inicial. Tras aplicar la medida: actividad contenida. Daño modelado: 0.000.,,,,,
+gid-demo-001,25,2,,Entorno,verificación,limitar,Se mantiene la medida y se comprueba el estado: contención confirmada. Actividad: inactivo. Daño modelado: 0.000.,,,,,

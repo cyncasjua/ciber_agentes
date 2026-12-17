@@ -2,6 +2,7 @@ import csv
 from contextlib import redirect_stdout
 from dataclasses import replace
 from io import StringIO
+from os import getpid
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
@@ -10,6 +11,32 @@ from svrai.demostracion_gid import AZAR_RESPUESTA, ejecutar, simular_gid
 
 
 class DemostracionGIDTest(TestCase):
+    def test_defensores_en_procesos_separados_y_permisos_en_seguimiento(self):
+        intercambios, comprobaciones = [], []
+        traza = simular_gid(procesos=True, intercambios=intercambios, comprobaciones=comprobaciones)
+        self.assertEqual(traza, simular_gid())
+        por_defensor = {}
+        for mensaje in intercambios:
+            por_defensor.setdefault(mensaje.defensor, set()).add(mensaje.pid_defensor)
+        self.assertEqual(set(por_defensor), {"Seguridad", "Identidad", "Disponibilidad"})
+        self.assertTrue(all(len(pids) == 1 for pids in por_defensor.values()))
+        pids = set.union(*por_defensor.values())
+        self.assertEqual(len(pids), 3)
+        self.assertNotIn(getpid(), pids)
+        self.assertEqual([m.acepta for m in intercambios if m.ronda == 1 and m.respuesta == "Voto"],
+                         [True, False, False])
+        self.assertEqual([m.acepta for m in intercambios if m.ronda == 2 and m.respuesta == "Voto"],
+                         [True, True, True])
+        self.assertEqual({(m.defensor, m.contrapropuesta) for m in intercambios if m.contrapropuesta},
+                         {("Identidad", "limitar"), ("Disponibilidad", "monitorizar")})
+        self.assertTrue(all(m.mensaje == "Propuesta" for m in intercambios if m.contrapropuesta))
+        self.assertEqual([(c.etapa, c.solicitud, c.permitida) for c in comprobaciones], [
+            ("antes de la medida", "consultar_cuenta", True),
+            ("antes de la medida", "modificar_permisos", True),
+            ("turno de seguimiento", "consultar_cuenta", True),
+            ("turno de seguimiento", "modificar_permisos", False),
+        ])
+
     def test_discusion_aplicacion_y_verificacion_en_una_traza(self):
         traza = simular_gid()
         self.assertEqual([fila["orden"] for fila in traza], list(range(1, len(traza) + 1)))

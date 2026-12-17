@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SVRAI · Comparador de acuerdos</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f5f6;color:#152e43;font:16px/1.5 system-ui;margin:0}
+main{width:min(1180px,94%);margin:4vh auto}h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.04em;margin:4px 0}
+b,summary{color:#006e68}header,section{display:flex;gap:14px;flex-wrap:wrap;align-items:end}
+input,select,button{display:block;color:inherit;background:white;border:1px solid #aac2c6;padding:10px;border-radius:6px;font:inherit}
+button,summary{cursor:pointer}button:hover,button:focus{background:#d7eeeb}
+article{flex:1;min-width:min(100%,310px);background:white;padding:22px;border-radius:10px;border-top:5px solid #00766e}
+article:nth-child(2){border-color:#b36520}article:nth-child(3){border-color:#4165ae}
+section{align-items:start}h2{font-size:23px;margin:6px 0;text-transform:capitalize}small{color:#486379}
+details{margin-top:14px;padding-top:10px;border-top:1px solid #dfe9ea}li{margin:8px 0}ol{padding-left:22px;font-size:14px}
+#avisos{margin:20px 0}p{margin:8px 0 20px}summary{font-weight:600}
+</style>
+<main><b>SVRAI / EXPERIMENTO MULTIAGENTE</b><h1>Tres protocolos ante la misma alerta</h1>
+<p>Elige una cuenta y compara los votos. Cada agente recibe los mismos informes en los tres protocolos.</p>
+<header><label>Incidente (1–2000)<input id="numero" type="number" min="1" max="2000" value="33" required></label>
+<label>Modelo<select id="modelo"><option>Revisado</option><option>Original</option></select></label>
+<label>Fiabilidad<select id="fuente"><option>Específica</option><option>Común</option></select></label>
+<button data-n="2">Caso 2</button><button data-n="7">Caso 7</button><button data-n="33">Caso 33</button></header>
+<div id="avisos"></div><section id="panel" aria-live="polite"></section>
+<details id="verdad"><summary>Revelar el estado real de la cuenta</summary><p id="estado"></p></details>
+<p><small>El modelo revisado pondera el coste de restringir una cuenta para Identidad por la probabilidad de que sea legítima. Cada consulta suma dos envíos, una solicitud y su respuesta. La ronda 0 prepara la negociación.</small></p></main>
+<script>
+const [casos,datos]=__DATOS__;
+const el=id=>document.getElementById(id);
+function actualizar(){
+ const n=el('numero'); if(!n.checkValidity()){n.reportValidity();return}
+ const [patron,y]=casos[n.valueAsNumber-1], lista=datos[el('modelo').value][el('fuente').value][patron];
+ el('verdad').open=false;
+ el('estado').textContent=y?'Cuenta comprometida':'Cuenta legítima';
+ el('avisos').textContent=['Seguridad','Identidad','Disponibilidad'].map((a,i)=>a+' '+({'1':'(+)','0':'(−)','?':'(ausente)'})[patron[i]]).join('   ·   ')+'   ·   Riesgo estimado '+(100*lista[0].riesgo).toFixed(1)+' %';
+ el('panel').innerHTML=lista.map(d=>{
+ const votos=d.registro.filter(m=>m[2]==='propuesta').map(m=>'<p><b>R'+m[0]+' · '+m[3]+'</b><br>'+d.registro.filter(v=>v[0]===m[0]&&['acepta','objeta'].includes(v[2])).map(v=>v[1]+' '+v[2]).join('<br>')+'</p>').join('');
+ const traza=d.registro.map(([r,a,t,x,j])=>'<li><b>R'+r+' · '+a+' · '+t+' '+x+'</b><br>'+j+'</li>').join('');
+ return '<article><b>'+d.codigo+' / '+d.nombre+'</b><h2>'+d.accion+'</h2>'+(d.apoyo?'Acuerdo '+d.apoyo+'/3':'Respaldo sin acuerdo')+'<p><small>'+d.rondas+' ronda(s) · '+d.envios+' envíos · '+d.registro.length+' entradas</small></p>'+votos+'<details><summary>Leer diálogo completo</summary><ol>'+traza+'</ol></details></article>'
+ }).join('');
+}
+document.querySelectorAll('input,select').forEach(x=>x.onchange=actualizar);
+document.querySelectorAll('button').forEach(x=>x.onclick=()=>{el('numero').value=x.dataset.n;actualizar()});
+actualizar();
+</script></html>

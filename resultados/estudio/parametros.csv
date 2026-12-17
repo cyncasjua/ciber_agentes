@@ -1,0 +1,18 @@
+﻿escenario,identidad_condicional,prevalencia,precisiones,tolerancia,impacto_bloqueo,residual_limite,respaldo,inicia
+Original,False,0.3,"(0.85, 0.75, 0.55)",1.0,0.75,0.35,monitorizar,Seguridad
+Revisado,True,0.3,"(0.85, 0.75, 0.55)",1.0,0.75,0.35,monitorizar,Seguridad
+Respaldo limitar,True,0.3,"(0.85, 0.75, 0.55)",1.0,0.75,0.35,limitar,Seguridad
+Respaldo mayoría,True,0.3,"(0.85, 0.75, 0.55)",1.0,0.75,0.35,mayoría,Seguridad
+Respaldo riesgo,True,0.3,"(0.85, 0.75, 0.55)",1.0,0.75,0.35,riesgo,Seguridad
+"Tolerancia ×0,5",True,0.3,"(0.85, 0.75, 0.55)",0.5,0.75,0.35,monitorizar,Seguridad
+"Tolerancia ×1,5",True,0.3,"(0.85, 0.75, 0.55)",1.5,0.75,0.35,monitorizar,Seguridad
+"Impacto bloqueo 0,40",True,0.3,"(0.85, 0.75, 0.55)",1.0,0.4,0.35,monitorizar,Seguridad
+"Impacto bloqueo 0,90",True,0.3,"(0.85, 0.75, 0.55)",1.0,0.9,0.35,monitorizar,Seguridad
+"Residual límite 0,20",True,0.3,"(0.85, 0.75, 0.55)",1.0,0.75,0.2,monitorizar,Seguridad
+"Residual límite 0,50",True,0.3,"(0.85, 0.75, 0.55)",1.0,0.75,0.5,monitorizar,Seguridad
+"Prevalencia 0,10",True,0.1,"(0.85, 0.75, 0.55)",1.0,0.75,0.35,monitorizar,Seguridad
+"Prevalencia 0,50",True,0.5,"(0.85, 0.75, 0.55)",1.0,0.75,0.35,monitorizar,Seguridad
+Precisión baja,True,0.3,"(0.75, 0.65, 0.5)",1.0,0.75,0.35,monitorizar,Seguridad
+Precisión alta,True,0.3,"(0.95, 0.85, 0.65)",1.0,0.75,0.35,monitorizar,Seguridad
+Abre Identidad,True,0.3,"(0.85, 0.75, 0.55)",1.0,0.75,0.35,monitorizar,Identidad
+Abre Disponibilidad,True,0.3,"(0.85, 0.75, 0.55)",1.0,0.75,0.35,monitorizar,Disponibilidad

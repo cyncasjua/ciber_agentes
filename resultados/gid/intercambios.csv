@@ -1,0 +1,13 @@
+﻿orden,ronda,defensor,pid_defensor,mensaje,accion,respuesta,accion_respuesta,aviso,riesgo_defensor,acepta,contrapropuesta
+1,0,Seguridad,12360,PedirAviso,,Informe,,False,,,
+2,0,Identidad,6136,PedirAviso,,Informe,,True,,,
+3,0,Disponibilidad,11636,PedirAviso,,Informe,,True,,,
+4,0,Seguridad,12360,Evidencias,,Preferencia,bloquear,,0.5201612903225807,,
+5,0,Identidad,6136,Evidencias,,Preferencia,limitar,,0.5201612903225807,,
+6,0,Disponibilidad,11636,Evidencias,,Preferencia,monitorizar,,0.5201612903225807,,
+7,1,Seguridad,12360,Propuesta,bloquear,Voto,bloquear,,,True,
+8,1,Identidad,6136,Propuesta,bloquear,Voto,bloquear,,,False,limitar
+9,1,Disponibilidad,11636,Propuesta,bloquear,Voto,bloquear,,,False,monitorizar
+10,2,Seguridad,12360,Propuesta,limitar,Voto,limitar,,,True,
+11,2,Identidad,6136,Propuesta,limitar,Voto,limitar,,,True,
+12,2,Disponibilidad,11636,Propuesta,limitar,Voto,limitar,,,True,

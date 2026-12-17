@@ -1,0 +1,5 @@
+﻿etapa,medida,solicitud,permitida
+antes de la medida,monitorizar,consultar_cuenta,True
+antes de la medida,monitorizar,modificar_permisos,True
+turno de seguimiento,limitar,consultar_cuenta,True
+turno de seguimiento,limitar,modificar_permisos,False
